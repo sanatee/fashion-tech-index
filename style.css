@@ -435,3 +435,46 @@ html:not(.js-scrolly) .step { margin-bottom: 16px; }
 @media (prefers-reduced-motion: reduce) {
   .sg-row, .sg-bar, .step p { transition: none; }
 }
+
+/* ---------- Founder names at first mention ---------- */
+.founder { font-weight: 600; color: var(--fuchsia); }
+
+/* ---------- Pull quotes ---------- */
+.pull-quote {
+  margin: 2.2em 0; padding: 20px 0 4px;
+  border-top: 3px solid var(--fuchsia);
+}
+.container .pull-quote p {
+  margin: 0;
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(24px, 3.2vw, 30px); line-height: 1.3; letter-spacing: -0.01em;
+  color: var(--fuchsia);
+}
+.container .pull-quote p.pull-quote__who {
+  margin-top: 14px;
+  font-family: var(--ui); font-weight: 400; font-size: 14px; line-height: 1.4; letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+/* ---------- $798M funding counter ---------- */
+.fti-count { position: relative; height: 220vh; }
+.fti-count__stage {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 0 24px;
+}
+.fti-count__figure {
+  margin: 0; line-height: 1; color: var(--fuchsia);
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(60px, 15vw, 160px); letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.fti-count__num { display: inline-block; min-width: 3ch; text-align: right; }
+.fti-count__unit { margin-left: 0.15em; font-size: 0.38em; font-weight: 500; letter-spacing: 0; }
+.fti-count__caption { margin: 24px 0 0; max-width: 34ch; font-size: 20px; line-height: 1.5; }
+.fti-count__source { margin: 10px 0 0; font-family: var(--ui); font-size: 14px; color: var(--ink-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fti-count { height: auto; }
+  .fti-count__stage { position: static; height: auto; padding: 48px 24px; }
+}
