@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Sana Tahir">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='72' font-family='Georgia,serif' font-size='64' font-weight='700' text-anchor='middle' fill='%23fff'>F</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='67' font-family='Georgia,serif' font-size='48' font-weight='700' text-anchor='middle' textLength='92' lengthAdjust='spacingAndGlyphs' fill='%23fff'>FTI</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -30,16 +30,9 @@
 <main id="main">
 <article>
   <div class="story-cover">
-    <figure class="cover cover--wide">
-      <picture>
-        <source media="(max-width: 640px)" srcset="blog-cover-1200.jpg" width="1200" height="1261">
-        <img src="blog-cover-wide.jpg" width="2400" height="1243" alt="A collage of fashion and technology images: runway looks, robots on a catwalk, a light-up gown, lines of code on laptop screens, and women working with laptops, mood boards, and magazines.">
-      </picture>
-      <h1 class="cover-title">
-        <span class="cover-main">Fashion Tech, Behind the Scenes</span>
-        <span class="cover-rule" aria-hidden="true"></span>
-        <span class="cover-sub">Funding, opportunities, and challenges in founders’ own words</span>
-      </h1>
+    <figure class="feature-cover">
+      <img src="feature-cover.jpg" width="1672" height="941" alt="Screens from the websites and apps of Cloud Closet, TRACE, Remark, and Daydream, arranged around the story’s title.">
+      <h1 class="sr-only">Fashion Tech, Behind the Scenes: Funding, Opportunities, and Challenges in Founders’ Own Words</h1>
     </figure>
   </div>
 
@@ -236,7 +229,7 @@
       <h2 class="ft-map__title" id="ft-map-title">Fashion tech companies founded by country, as of 2026</h2>
       <p class="sr-only">Top 10 countries: United States 13,438; India 10,078; United Kingdom 6,428; Germany 1,980; Australia 1,734; Canada 1,541; China 1,340; France 860; South Korea 806; Italy 793.</p>
       <div class="ft-map__wrap" id="ft-map-wrap">
-        <svg class="ft-map__svg" id="ft-map-svg" viewBox="0 0 900 470" role="img" aria-label="World map shaded by number of fashion tech companies founded in each top-10 country"></svg>
+        <svg class="ft-map__svg" id="ft-map-svg" viewBox="0 0 900 440" role="img" aria-label="World map shaded by number of fashion tech companies founded in each top-10 country"></svg>
         <div class="ft-map__tip" id="ft-map-tip" aria-hidden="true"></div>
       </div>
       <div class="ft-map__legend" id="ft-map-legend"></div>
@@ -482,10 +475,8 @@
   function value(d) { var v = byName[d.properties.name]; return v !== undefined ? v : byId[String(d.id).padStart(3, '0')]; }
   var legend = [['Under 1,000', shades[0]], ['1,000–2,000', shades[1]], ['2,000–7,000', shades[2]], ['7,000–11,000', shades[3]], ['11,000+', shades[4]], ['Not in top 10', '#FFFFFF']];
   document.getElementById('ft-map-legend').innerHTML = legend.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[0] + '</span>'; }).join('');
-  var W = 900, H = 470, svg = d3.select(svgEl);
-  // Zoomed to the inhabited world: Antarctica and the far south are cropped out
-  var proj = d3.geoNaturalEarth1().fitExtent([[0, 0], [W, H]], { type: 'MultiPoint', coordinates: [[-130, 70], [-130, -44], [156, -44], [156, 70]] });
-  var path = d3.geoPath(proj), tip = document.getElementById('ft-map-tip'), wrap = document.getElementById('ft-map-wrap');
+  var W = 900, svg = d3.select(svgEl);
+  var proj = d3.geoNaturalEarth1(), path = d3.geoPath(proj), tip = document.getElementById('ft-map-tip'), wrap = document.getElementById('ft-map-wrap');
   function show(e, d, el) {
     var v = value(d), r = wrap.getBoundingClientRect(), name = label[d.properties.name] || d.properties.name;
     tip.innerHTML = v ? '<strong>' + name + '</strong><br>' + v.toLocaleString() + ' companies, ' + (v / TOTAL * 100).toFixed(1) + '% of all' : name + '<br>Not in the top 10';
@@ -496,6 +487,12 @@
   }
   d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(function (world) {
     var countries = topojson.feature(world, world.objects.countries).features.filter(function (f) { return f.properties.name !== 'Antarctica'; });
+    // Fit the whole world (minus Antarctica) edge to edge, and size the height to the map so there is no empty space
+    var all = { type: 'FeatureCollection', features: countries };
+    proj.fitWidth(W, all);
+    var b = path.bounds(all);
+    proj.translate([proj.translate()[0], proj.translate()[1] - b[0][1]]);
+    svg.attr('viewBox', '0 0 ' + W + ' ' + Math.ceil(b[1][1] - b[0][1]));
     svg.selectAll('path').data(countries).join('path').attr('d', path)
       .attr('fill', function (d) { var v = value(d); return v ? color(v) : '#FFFFFF'; })
       .attr('stroke', EDGE).attr('stroke-width', 0.5)
