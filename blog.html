@@ -229,6 +229,22 @@
 
     <p>“Instead of improving how shopping works, [TRACE is] going to change how shopping works,” said Li. “Who knows if pre-sale is going to be something people want, but I think that’s the exciting part, because if it is something people want, then it’s a completely new way to shop.”</p>
 
+  </div>
+
+  <section class="ft-map" aria-labelledby="ft-map-title">
+    <div class="ft-map__card">
+      <h2 class="ft-map__title" id="ft-map-title">Fashion tech companies founded by country, as of 2026</h2>
+      <p class="sr-only">Top 10 countries: United States 13,438; India 10,078; United Kingdom 6,428; Germany 1,980; Australia 1,734; Canada 1,541; China 1,340; France 860; South Korea 806; Italy 793.</p>
+      <div class="ft-map__wrap" id="ft-map-wrap">
+        <svg class="ft-map__svg" id="ft-map-svg" viewBox="0 0 900 470" role="img" aria-label="World map shaded by number of fashion tech companies founded in each top-10 country"></svg>
+        <div class="ft-map__tip" id="ft-map-tip" aria-hidden="true"></div>
+      </div>
+      <div class="ft-map__legend" id="ft-map-legend"></div>
+      <p class="ft-map__source">The top 10 countries account for about 70% of the 55.4K companies Tracxn tracks. Source: <a href="https://tracxn.com/d/sectors/fashion-tech/__53qhEF-ggugleKVAdy0nOEuiYuYLFAxsYSbDGem-p4o#funding-trends" target="_blank" rel="noopener">Tracxn</a></p>
+    </div>
+  </section>
+
+  <div class="container">
     <p>While Pfleger and Rubin, like Li, had a lot to say on TRACE’s challenging journey ahead related to user education about their shopping model, customer acquisition, and hitting daily and monthly active user targets, they had a positive outlook for the sector they are operating in. For Pfleger, the winner will be the fashion tech company that can build an “elite data advantage” over direct competitors and other businesses in the ecosystem. According to her, this wealth of data will allow that company to better understand user needs and behavior, allowing them to build software that offers utility and is curated around “taste,” which is something that AI stylists and shopping assistants, for instance, are still struggling to replicate. There is “no real like winner-takes-all shopping fashion tech app” out there yet because the market is saturated with a multitude of players and the space is “fragmented,” she stated, but there may be a formula for creating one.</p>
 
     <p>“If you can really get that proprietary data advantage on what people are browsing, shopping for, then you’re going to own the entire shopping experience,” said Pfleger.</p>
@@ -283,6 +299,7 @@
   </div>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
 (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -449,6 +466,43 @@
     });
   });
   showStage('all');
+})();
+</script>
+<script>
+// ---------- Map: fashion tech companies founded by country ----------
+(function () {
+  var svgEl = document.getElementById('ft-map-svg');
+  if (!svgEl || !window.d3 || !window.topojson) return;
+  var byName = { 'United States of America': 13438, 'India': 10078, 'United Kingdom': 6428, 'Germany': 1980, 'Australia': 1734, 'Canada': 1541, 'China': 1340, 'France': 860, 'South Korea': 806, 'Italy': 793 };
+  var byId = { '840': 13438, '356': 10078, '826': 6428, '276': 1980, '036': 1734, '124': 1541, '156': 1340, '250': 860, '410': 806, '380': 793 };
+  var label = { 'United States of America': 'United States' };
+  var TOTAL = 55400, EDGE = '#F2A7C6', PURPLE = '#8B3DFF';
+  var shades = ['#F9C8DD', '#F28AB6', '#E4448C', '#D4146F', '#8E0C4A'];
+  var color = d3.scaleThreshold([1000, 2000, 7000, 11000], shades);
+  function value(d) { var v = byName[d.properties.name]; return v !== undefined ? v : byId[String(d.id).padStart(3, '0')]; }
+  var legend = [['Under 1,000', shades[0]], ['1,000–2,000', shades[1]], ['2,000–7,000', shades[2]], ['7,000–11,000', shades[3]], ['11,000+', shades[4]], ['Not in top 10', '#FFFFFF']];
+  document.getElementById('ft-map-legend').innerHTML = legend.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[0] + '</span>'; }).join('');
+  var W = 900, H = 470, svg = d3.select(svgEl);
+  // Zoomed to the inhabited world: Antarctica and the far south are cropped out
+  var proj = d3.geoNaturalEarth1().fitExtent([[0, 0], [W, H]], { type: 'MultiPoint', coordinates: [[-130, 70], [-130, -44], [156, -44], [156, 70]] });
+  var path = d3.geoPath(proj), tip = document.getElementById('ft-map-tip'), wrap = document.getElementById('ft-map-wrap');
+  function show(e, d, el) {
+    var v = value(d), r = wrap.getBoundingClientRect(), name = label[d.properties.name] || d.properties.name;
+    tip.innerHTML = v ? '<strong>' + name + '</strong><br>' + v.toLocaleString() + ' companies, ' + (v / TOTAL * 100).toFixed(1) + '% of all' : name + '<br>Not in the top 10';
+    var x = e.clientX - r.left + 14;
+    if (x > r.width - 200) x = Math.max(0, e.clientX - r.left - 200);
+    tip.style.left = x + 'px'; tip.style.top = (e.clientY - r.top - 12) + 'px'; tip.style.opacity = 1;
+    d3.select(el).raise().attr('stroke', v ? PURPLE : EDGE).attr('stroke-width', v ? 2 : 0.5);
+  }
+  d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(function (world) {
+    var countries = topojson.feature(world, world.objects.countries).features.filter(function (f) { return f.properties.name !== 'Antarctica'; });
+    svg.selectAll('path').data(countries).join('path').attr('d', path)
+      .attr('fill', function (d) { var v = value(d); return v ? color(v) : '#FFFFFF'; })
+      .attr('stroke', EDGE).attr('stroke-width', 0.5)
+      .style('cursor', function (d) { return value(d) ? 'pointer' : 'default'; })
+      .on('mousemove click', function (e, d) { show(e, d, this); })
+      .on('mouseleave', function () { tip.style.opacity = 0; d3.select(this).attr('stroke', EDGE).attr('stroke-width', 0.5); });
+  }).catch(function () { wrap.innerHTML = '<p>The map could not load.</p>'; });
 })();
 </script>
 </body>
