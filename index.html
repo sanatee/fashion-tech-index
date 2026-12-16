@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Sana Tahir">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='72' font-family='Georgia,serif' font-size='64' font-weight='700' text-anchor='middle' fill='%23fff'>F</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text x='50' y='67' font-family='Georgia,serif' font-size='48' font-weight='700' text-anchor='middle' textLength='92' lengthAdjust='spacingAndGlyphs' fill='%23fff'>FTI</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700&family=Instrument+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -27,40 +27,92 @@
 </header>
 
 <main id="main">
-  <div class="entry-zone">
-  <div class="wrap">
-    <section class="entry" aria-labelledby="headword">
-      <p class="entry-label">Definition</p>
-      <h1 class="headword" id="headword">fashion tech</h1>
-      <p class="entry-meta">
-        <em class="pos">noun</em>
-        <span class="syll">fash·ion tech</span>
-        <span class="pron">\ ˈfa-shən ˈtek \</span>
-      </p>
-      <p class="variants">also <b>fashion technology</b> or <b>fashtech</b></p>
+  <section class="hero" aria-labelledby="hero-line">
+    <h1 class="hero-line" id="hero-line">
+      <span class="sr-only">Fashion tech is how we shop, resell, try on, recycle, rent, design, splurge on, sell, make, and wear clothes.</span>
+      <span aria-hidden="true">Fashion tech is how we
+        <span class="hero-words">
+          <span class="hero-word is-on" data-i="0">shop</span>
+          <span class="hero-word" data-i="1">resell</span>
+          <span class="hero-word" data-i="2">try on</span>
+          <span class="hero-word" data-i="3">recycle</span>
+          <span class="hero-word" data-i="4">rent</span>
+          <span class="hero-word" data-i="5">design</span>
+          <span class="hero-word" data-i="6">splurge on</span>
+          <span class="hero-word" data-i="7">sell</span>
+          <span class="hero-word" data-i="8">make</span>
+          <span class="hero-word" data-i="9">wear</span>
+        </span>
+        clothes.</span>
+    </h1>
+    <p class="hero-sub">100 companies across 10 categories, from All Things Fashion Tech’s list of 2025’s top fashion tech companies.</p>
+    <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false" hidden>Pause</button>
+  </section>
 
-      <ol class="senses">
-        <li>
-          <span class="sn">1</span>
-          <span class="def"><b>:</b> the intersection between fashion and technology</span>
-        </li>
-        <li>
-          <span class="sn">2</span>
-          <span class="def"><b>:</b> an interdisciplinary field that brings fashion and textiles together with electronics, software, and other modern technologies
-            <span class="example">Fashion tech companies are changing how people think about, view, and consume fashion.</span>
-          </span>
-        </li>
-      </ol>
+  <div class="index-zone">
+    <div class="index-grid">
+      <section class="cat-index" aria-labelledby="cat-head">
+        <h2 class="cat-head" id="cat-head">The industry in ten categories</h2>
+        <ol class="cat-list" id="cat-list">
+          <li data-i="0"><span class="cat-n">1</span><span class="cat-name">Shopping and commerce</span><span class="cat-count">13</span></li>
+          <li data-i="1"><span class="cat-n">2</span><span class="cat-name">Resale</span><span class="cat-count">12</span></li>
+          <li data-i="2"><span class="cat-n">3</span><span class="cat-name">Virtual try-on and styling</span><span class="cat-count">12</span></li>
+          <li data-i="3"><span class="cat-n">4</span><span class="cat-name">Circular</span><span class="cat-count">12</span></li>
+          <li data-i="4"><span class="cat-n">5</span><span class="cat-name">Rental</span><span class="cat-count">11</span></li>
+          <li data-i="5"><span class="cat-n">6</span><span class="cat-name">AI</span><span class="cat-count">11</span></li>
+          <li data-i="6"><span class="cat-n">7</span><span class="cat-name">Luxury</span><span class="cat-count">10</span></li>
+          <li data-i="7"><span class="cat-n">8</span><span class="cat-name">Software for brands (SaaS)</span><span class="cat-count">9</span></li>
+          <li data-i="8"><span class="cat-n">9</span><span class="cat-name">Innovative materials</span><span class="cat-count">8</span></li>
+          <li data-i="9"><span class="cat-n">10</span><span class="cat-name">Wearables</span><span class="cat-count">2</span></li>
+        </ol>
+        <p class="cat-source">Number of companies in each category on the <a href="https://allthingsfashiontech.substack.com/p/atft-top-100-fashion-tech-companies">ATFT Top 100 Fashion Tech Companies of 2025</a>, All Things Fashion Tech.</p>
+      </section>
 
-      <div class="entry-sources">
-        <p><strong>Sources</strong></p>
-        <p>Sense 1: <a href="https://allthingsfashiontech.substack.com/p/what-is-fashion-tech">“What Is Fashion Tech?”</a>, All Things Fashion Tech.</p>
-        <p>Sense 2: adapted from Joan Horvath, Lyn Hoge, and Rich Cameron, <a href="https://doi.org/10.1007/978-1-4842-1662-0_1"><cite>Practical Fashion Tech</cite></a> (Apress, 2016).</p>
-        <p>Variant spelling “fashtech”: <a href="https://wtvox.com/?p=784">WTVOX</a>. Example sentence from this site’s <a href="blog.html">blog</a>.</p>
+      <aside class="hangtag-wrap" aria-labelledby="headword">
+        <div class="hangtag">
+          <p class="hangtag-headword" id="headword">fashion tech</p>
+          <p class="entry-meta">
+            <em class="pos">noun</em>
+            <span class="syll">fash·ion tech</span>
+            <span class="pron">\ ˈfa-shən ˈtek \</span>
+          </p>
+          <p class="variants">also <b>fashion technology</b> or <b>fashtech</b></p>
+          <ol class="hangtag-senses">
+            <li><span class="sn">1</span><span>the intersection between fashion and technology</span></li>
+            <li><span class="sn">2</span><span>an interdisciplinary field that brings fashion and textiles together with electronics, software, and other modern technologies
+              <span class="example">Fashion tech companies are changing how people think about, view, and consume fashion.</span></span></li>
+          </ol>
+        </div>
+        <div class="entry-sources">
+          <p><strong>Sources</strong></p>
+          <p>Sense 1: <a href="https://allthingsfashiontech.substack.com/p/what-is-fashion-tech">“What Is Fashion Tech?”</a>, All Things Fashion Tech.</p>
+          <p>Sense 2: adapted from Joan Horvath, Lyn Hoge, and Rich Cameron, <a href="https://doi.org/10.1007/978-1-4842-1662-0_1"><cite>Practical Fashion Tech</cite></a> (Apress, 2016).</p>
+          <p>Variant spelling “fashtech”: <a href="https://wtvox.com/?p=784">WTVOX</a>. Example sentence from this site’s <a href="blog.html">blog</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="section scenes-section" aria-labelledby="scenes-head">
+    <div class="wrap">
+      <h2 class="section-head" id="scenes-head">What fashion tech looks like</h2>
+      <div class="scenes">
+        <figure class="scene">
+          <img src="ft-ai-styling.jpg" width="960" height="1200" loading="lazy" alt="A woman holds a tablet showing an AI-built outfit: a white shirt, burgundy sweater, black trousers, leather jacket, bag, and loafers, styled together on a model.">
+          <figcaption><b>Styling.</b> An AI stylist puts together a full look from separate pieces.</figcaption>
+        </figure>
+        <figure class="scene">
+          <img src="ft-body-scan.jpg" width="960" height="1200" loading="lazy" alt="A shopper stands in a lit body-scanning booth in a boutique while a sales associate reads her 3D body model on a tablet.">
+          <figcaption><b>Fit.</b> A body scan in store turns measurements into a 3D model for sizing.</figcaption>
+        </figure>
+        <figure class="scene">
+          <img src="ft-smart-mirror.jpg" width="960" height="1200" loading="lazy" alt="A woman in a white shirt taps a smart mirror that shows her reflection wearing an olive wrap coat, with other coats to choose from on the side.">
+          <figcaption><b>Virtual try-on.</b> A smart mirror shows a coat on the shopper before she puts it on.</figcaption>
+        </figure>
       </div>
-    </section>
-  </div>
-  </div>
+      <p class="scenes-credit">Images created with AI to illustrate each idea. They don’t show real products or companies.</p>
+    </div>
+  </section>
 
   <section class="band" aria-label="About this site">
     <div class="wrap">
@@ -73,10 +125,7 @@
       <h2 class="section-head" id="latest">Latest from the blog</h2>
       <article class="feature">
         <a class="feature-media" href="blog.html" tabindex="-1" aria-hidden="true">
-          <figure class="cover cover--card">
-            <img src="blog-cover-1200.jpg" width="1200" height="1261" alt="">
-            <p class="cover-title"><span class="cover-main">Fashion Tech, Behind the Scenes</span></p>
-          </figure>
+          <img class="feature-thumb" src="feature-cover.jpg" width="1672" height="941" alt="">
         </a>
         <div class="feature-body">
           <ul class="tags">
@@ -104,5 +153,33 @@
     </ul>
   </div>
 </footer>
+<script>
+(function () {
+  var words = document.querySelectorAll('.hero-word');
+  var rows = document.querySelectorAll('#cat-list li');
+  var btn = document.getElementById('hero-pause');
+  var n = 0, timer = null;
+  function show(i) {
+    n = i;
+    words.forEach(function (w, j) { w.classList.toggle('is-on', j === i); });
+    rows.forEach(function (r, j) { r.classList.toggle('is-on', j === i); });
+  }
+  function start() { timer = setInterval(function () { show((n + 1) % words.length); }, 1800); }
+  function stop() { clearInterval(timer); timer = null; }
+  show(0);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    if (timer) { stop(); btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'true'); }
+    else { start(); btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'false'); }
+  });
+  // Hovering a category shows its verb and holds it there
+  rows.forEach(function (r, j) {
+    r.addEventListener('mouseenter', function () { stop(); show(j); });
+    r.addEventListener('mouseleave', function () { if (btn.getAttribute('aria-pressed') === 'false') start(); });
+  });
+  start();
+})();
+</script>
 </body>
 </html>

@@ -620,3 +620,117 @@ html:not(.js-scrolly) .market-graphic { position: static; }
   .ig-embed--right { float: right; margin-right: calc(-1 * var(--hang)); margin-left: 32px; }
   .ig-embed--left { float: left; margin-left: calc(-1 * var(--hang)); margin-right: 32px; }
 }
+
+/* ---------- Homepage hero: "Fashion tech is how we ___ clothes" ---------- */
+.hero {
+  max-width: 1100px; margin: 0 auto;
+  padding: clamp(44px, 7vw, 96px) 24px clamp(36px, 5vw, 60px);
+  text-align: center;
+}
+.hero-line {
+  margin: 0;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(40px, 7.2vw, 92px); line-height: 1.08; letter-spacing: -0.025em;
+}
+/* All verbs share one grid cell, so the line keeps the width of the longest and never jumps */
+.hero-words { display: inline-grid; vertical-align: bottom; color: var(--fuchsia); }
+.hero-word {
+  grid-area: 1 / 1; padding: 0 0.08em;
+  border-bottom: 0.06em solid var(--fuchsia);
+  opacity: 0; transform: translateY(0.18em);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.hero-word.is-on { opacity: 1; transform: none; }
+.hero-sub {
+  margin: 22px auto 0; max-width: 48ch;
+  font-family: var(--ui); font-size: 17px; line-height: 1.5; color: var(--ink-muted);
+}
+.hero-pause {
+  margin-top: 14px;
+  font-family: var(--ui); font-size: 14px; font-weight: 600;
+  background: none; border: 1.5px solid var(--ink); color: var(--ink);
+  padding: 5px 14px; cursor: pointer;
+}
+.hero-pause:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- Category index + hang-tag definition ---------- */
+.index-zone { background: var(--surface); border-top: 1.5px solid var(--ink); }
+.index-grid {
+  max-width: var(--wrap); margin: 0 auto;
+  padding: clamp(36px, 6vw, 72px) 24px clamp(44px, 7vw, 88px);
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: clamp(32px, 6vw, 80px); align-items: start;
+}
+.cat-head {
+  margin: 0 0 18px; padding-top: 14px; border-top: 3px solid var(--ink);
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -0.01em;
+}
+.cat-list { list-style: none; margin: 0; padding: 0; }
+.cat-list li {
+  display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; align-items: baseline;
+  padding: 11px 12px; border-bottom: 1px solid var(--rule-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.cat-n { font-family: var(--ui); font-weight: 600; font-size: 15px; color: var(--fuchsia); }
+.cat-name { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.2; }
+.cat-count { font-family: var(--ui); font-weight: 600; font-size: 17px; font-variant-numeric: lining-nums tabular-nums; }
+.cat-list li.is-on { background: var(--pink-tint); color: var(--pink-deep); }
+.cat-list li.is-on .cat-n { color: var(--pink-deep); }
+.cat-source { margin: 14px 0 0; font-family: var(--ui); font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.cat-source a { color: var(--fuchsia); text-underline-offset: 3px; }
+
+.hangtag-wrap { padding-top: 22px; }
+.hangtag {
+  position: relative;
+  background: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: 10px;
+  box-shadow: 8px 8px 0 var(--fuchsia);
+  padding: 44px 28px 26px;
+  transform: rotate(-1.5deg);
+}
+/* The eyelet a hang tag's string goes through */
+.hangtag::before {
+  content: ""; position: absolute; top: 14px; left: 50%;
+  width: 16px; height: 16px; margin-left: -8px;
+  border: 1.5px solid var(--ink); border-radius: 50%; background: var(--surface);
+}
+.hangtag-headword {
+  margin: 0; font-family: var(--display); font-weight: 700;
+  font-size: clamp(40px, 4.4vw, 54px); line-height: 0.95; letter-spacing: -0.03em;
+}
+.hangtag .entry-meta { margin-top: 14px; padding-bottom: 12px; gap: 4px 14px; }
+.hangtag .pos { font-size: 19px; }
+.hangtag .pron { font-size: 16px; }
+.hangtag .syll { font-size: 14px; }
+.hangtag .variants { margin-top: 10px; font-size: 16px; }
+.hangtag-senses { list-style: none; margin: 18px 0 0; padding: 0; }
+.hangtag-senses li {
+  display: grid; grid-template-columns: 1.4em 1fr; align-items: baseline;
+  font-size: 17px; line-height: 1.5; margin-bottom: 12px;
+}
+.hangtag-senses li:last-child { margin-bottom: 0; }
+.hangtag .example { font-size: 15px; margin-top: 6px; }
+.hangtag-wrap .entry-sources { margin-top: 28px; background: transparent; padding: 0; font-size: 13px; }
+.hangtag-wrap .entry-sources a { color: var(--ink); text-underline-offset: 3px; }
+
+/* ---------- What fashion tech looks like ---------- */
+.scenes-section { padding-bottom: clamp(32px, 5vw, 56px); }
+.scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.scene { margin: 0; }
+.scene img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.scene figcaption { margin-top: 12px; font-size: 17px; line-height: 1.45; }
+.scene figcaption b { font-family: var(--ui); font-weight: 600; color: var(--fuchsia); }
+.scenes-credit { margin: 18px 0 0; font-family: var(--ui); font-size: 13px; color: var(--ink-muted); }
+
+@media (max-width: 860px) {
+  .index-grid { grid-template-columns: 1fr; }
+  .hangtag-wrap { max-width: 480px; }
+}
+@media (max-width: 760px) {
+  .hangtag { transform: none; }
+  .scenes { grid-template-columns: 1fr; max-width: 480px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-word, .cat-list li { transition: none; }
+}
